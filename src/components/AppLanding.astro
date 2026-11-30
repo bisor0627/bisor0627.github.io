@@ -1,0 +1,220 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+	name: string;
+	tagline: string;
+	sub: string;
+	description: string;
+	icon: ImageMetadata;
+	// Empty until the app is approved; the button then reads "심사 중".
+	appStore?: string;
+	privacy: string;
+	support: string;
+	shots: { src: ImageMetadata; alt: string }[];
+	features: { title: string; body: string }[];
+	note?: string;
+	accent?: string;
+}
+
+const {
+	name,
+	tagline,
+	sub,
+	description,
+	icon,
+	appStore,
+	privacy,
+	support,
+	shots,
+	features,
+	note,
+	accent,
+} = Astro.props;
+---
+
+<Base title={name} description={description}>
+	<div class="landing" style={accent ? `--accent: ${accent}` : undefined}>
+		<section class="hero">
+			<Image src={icon} alt="" width={88} height={88} class="icon" />
+			<h1>{name}</h1>
+			<p class="tagline">{tagline}</p>
+			<p class="sub">{sub}</p>
+			<div class="actions">
+				{appStore ? (
+					<a class="button" href={appStore}>App Store에서 받기 ↗</a>
+				) : (
+					<span class="button is-pending">App Store 심사 중</span>
+				)}
+				<a class="link mono" href={privacy}>privacy</a>
+				<a class="link mono" href={support}>support</a>
+			</div>
+		</section>
+
+		<section class="shots" aria-label="스크린샷">
+			{shots.map((shot) => (
+				<Image src={shot.src} alt={shot.alt} width={220} widths={[220, 440]} sizes="220px" />
+			))}
+		</section>
+
+		<section class="section">
+			<h2 class="section-label">{"// features"}</h2>
+			<div class="grid">
+				{features.map((f, i) => (
+					<div class="card">
+						<span class="mono num">{String(i + 1).padStart(2, "0")}</span>
+						<h3>{f.title}</h3>
+						<p>{f.body}</p>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<slot />
+
+		{note && <p class="note">{note}</p>}
+	</div>
+</Base>
+
+<style>
+	.hero {
+		text-align: center;
+		padding: 8px 0;
+	}
+
+	.hero :global(.icon) {
+		width: 88px;
+		height: 88px;
+		border-radius: 22%;
+		display: block;
+		margin: 0 auto 20px;
+	}
+
+	.hero h1 {
+		font-size: 30px;
+		line-height: 1.3;
+		margin: 0;
+	}
+
+	.tagline {
+		font-size: 20px;
+		color: var(--accent);
+		margin: 10px 0 0;
+		font-weight: 600;
+	}
+
+	.sub {
+		color: var(--muted);
+		font-size: 15px;
+		margin: 6px 0 0;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 10px 18px;
+		margin-top: 28px;
+	}
+
+	.button {
+		display: inline-block;
+		padding: 10px 20px;
+		border-radius: 999px;
+		background: var(--accent);
+		color: var(--bg);
+		font-weight: 600;
+		font-size: 15px;
+	}
+
+	.button:hover {
+		color: var(--bg);
+		opacity: 0.9;
+	}
+
+	.button.is-pending {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		color: var(--muted);
+	}
+
+	.link {
+		font-size: 13px;
+		color: var(--muted);
+	}
+
+	.shots {
+		display: flex;
+		gap: 14px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		margin: 48px -16px 0;
+		padding: 0 16px 12px;
+		scrollbar-width: thin;
+	}
+
+	.shots :global(img) {
+		flex: none;
+		width: 220px;
+		height: auto;
+		border-radius: 14px;
+		scroll-snap-align: start;
+		border: 1px solid var(--line);
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.card {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: 16px 18px;
+	}
+
+	.num {
+		font-size: 12px;
+		color: var(--faint);
+	}
+
+	.card h3 {
+		font-size: 16px;
+		margin: 4px 0 6px;
+	}
+
+	.card p,
+	.landing :global(.text) {
+		color: var(--text);
+		font-size: 14.5px;
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.landing :global(.key) {
+		flex: none;
+		width: 96px;
+		font-weight: 600;
+	}
+
+	.note {
+		margin: 56px 0 0;
+		padding: 12px 16px;
+		border-left: 2px solid var(--accent);
+		background: var(--surface);
+		border-radius: 6px;
+		color: var(--muted);
+		font-size: 14px;
+	}
+
+	@media (max-width: 560px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

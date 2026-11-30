@@ -1,0 +1,61 @@
+---
+import editor from "../../assets/personal-clip/editor.jpg";
+import icon from "../../assets/personal-clip/icon.svg";
+import lesson from "../../assets/personal-clip/lesson.jpg";
+import next from "../../assets/personal-clip/next.jpg";
+import player from "../../assets/personal-clip/player.jpg";
+import routines from "../../assets/personal-clip/routines.jpg";
+import AppLanding from "../../components/AppLanding.astro";
+import { apps } from "../../config";
+
+const app = apps.find((a) => a.page === "/personal-clip/");
+
+const shots = [
+	{ src: player, alt: "재생 — 매트 옆에 두고 한 동작씩 따라 하기" },
+	{ src: lesson, alt: "수업 — 긴 수업 영상이 동작별 클립으로" },
+	{ src: editor, alt: "다듬기 — 자동으로 나눈 구간을 손으로 다듬기" },
+	{ src: next, alt: "이어 재생 — 다음 동작까지 이어서" },
+	{ src: routines, alt: "루틴 — 수업 그대로, 또는 내 루틴으로" },
+];
+
+const features = [
+	{
+		title: "영상 하나로 동작별 클립",
+		body: "사진 앱에서 수업 영상을 고르면 선생님 설명을 기기 안에서 받아 적고, 동작이 바뀌는 지점을 찾아 클립으로 나눕니다.",
+	},
+	{
+		title: "사진 앱처럼 다듬기",
+		body: "자동으로 나눈 구간은 손으로 다듬습니다. 시작과 끝을 끌어 맞추고, 나누고, 합치고, 이름과 부위를 바꿉니다.",
+	},
+	{
+		title: "루틴으로 이어 재생",
+		body: "수업 그대로 재생하거나 원하는 클립만 골라 루틴을 만듭니다. 다음 동작은 이어서 재생되고, 10초씩 앞뒤로 넘길 수 있습니다.",
+	},
+	{
+		title: "부위별로 찾기",
+		body: "종아리, 허리, 어깨처럼 오늘 풀고 싶은 부위의 클립만 모아 봅니다.",
+	},
+];
+---
+
+<AppLanding
+	name="퍼스널클립"
+	tagline="찍어 둔 수업 영상을 동작별 클립으로"
+	sub="PT · 스트레칭 · 필라테스 수업을 한 동작씩 따라 하게 해 주는 iPhone 앱 · iOS 26 이상"
+	description={app?.summary ?? ""}
+	icon={icon}
+	appStore={app?.appStore}
+	privacy={app?.privacy ?? ""}
+	support="https://bisor0627.github.io/apps/stretch-clips/support.html"
+	shots={shots}
+	features={features}
+	note="영상이 없어도 수업 탭의 '예시 수업 둘러보기'로 바로 써 볼 수 있습니다."
+	accent="#ff8a6b"
+>
+	<section class="section">
+		<h2 class="section-label">{"// on device"}</h2>
+		<p class="text">
+			계정도 인터넷 연결도 필요 없습니다. 영상, 음성, 받아 적은 내용, 클립 모두 기기 밖으로 나가지 않습니다.
+		</p>
+	</section>
+</AppLanding>

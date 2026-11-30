@@ -21,7 +21,11 @@ const posts = await getPosts();
 				{apps.map((app) => (
 					<li>
 						<div>
-							<span class="app-name">{app.name}</span>
+							{app.page ? (
+								<a class="app-name" href={app.page}>{app.name}</a>
+							) : (
+								<span class="app-name">{app.name}</span>
+							)}
 							<span class="app-summary"> — {app.summary}</span>
 							<div class="app-links">
 								{app.appStore && <a href={app.appStore}>app store ↗</a>}

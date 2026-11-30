@@ -14,10 +14,28 @@ export type App = {
 	appStore?: string;
 	playStore?: string;
 	privacy?: string;
+	// Landing page on this site
+	page?: string;
 };
 
-// Released apps, newest first. Leave empty until the first one ships.
-export const apps: App[] = [];
+// Released apps, newest first.
+export const apps: App[] = [
+	{
+		name: "퍼스널클립",
+		summary: "찍어 둔 PT·스트레칭 수업 영상을 동작별 클립으로 나눠 주는 앱",
+		appStore: "https://apps.apple.com/kr/app/id6832889304",
+		privacy: "https://bisor0627.github.io/apps/stretch-clips/privacy.html",
+		page: "/personal-clip/",
+	},
+	{
+		name: "푸드핏",
+		summary:
+			"콜레스테롤 관리 기준으로 식품을 0–100점으로 판단해 주는 장보기 앱",
+		appStore: "https://apps.apple.com/kr/app/id6832881347",
+		privacy: "https://bisor0627.github.io/apps/foodfit/privacy.html",
+		page: "/foodfit/",
+	},
+];
 
 export const expressiveCodeConfig = {
 	theme: "github-dark",
